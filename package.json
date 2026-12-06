@@ -1,0 +1,44 @@
+{
+  "name": "eurostream-seo-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "tsx --env-file=.env prisma/seed.ts",
+    "seo:research": "tsx --env-file=.env scripts/run-research.ts",
+    "seo:generate": "tsx --env-file=.env scripts/generate-pages.ts",
+    "seo:validate": "tsx --env-file=.env scripts/validate-seo.ts",
+    "seo:indexnow": "node --env-file=.env scripts/index-now.mjs",
+    "test": "tsx --env-file=.env scripts/run-tests.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "@prisma/client": "^6.15.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.487.0",
+    "next": "^15.3.0",
+    "pglite-prisma-adapter": "^0.6.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.2.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.22.0",
+    "eslint-config-next": "^15.3.0",
+    "postcss": "^8.5.3",
+    "prisma": "^6.15.0",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

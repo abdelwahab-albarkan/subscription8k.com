@@ -1,0 +1,447 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SearchIntent {
+  COMMERCIAL
+  TRANSACTIONAL
+  INFORMATIONAL
+  NAVIGATIONAL
+}
+
+enum PageType {
+  COUNTRY_SERVICE
+  DEVICE_COMPATIBILITY
+  SUPPORTED_APP
+  SETUP_GUIDE
+  TROUBLESHOOTING
+  SUBSCRIPTION_PLAN
+  COMPARISON
+  COUNTRY_FAQ
+  TECH_GUIDE
+  SUPPORT_TOPIC
+}
+
+enum PageStatus {
+  DRAFT
+  REVIEW_QUEUE
+  APPROVED
+  PUBLISHED
+  MERGED
+  NOINDEX
+  REJECTED
+}
+
+enum DuplicateStatus {
+  UNIQUE
+  NEAR_DUPLICATE
+  EXACT_DUPLICATE
+  DUPLICATE_TITLE
+  DUPLICATE_META
+  CANNIBALIZATION_RISK
+  CANONICAL_CONFLICT
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model Country {
+  code                 String   @id // ISO 3166-1 alpha-2 lowercase e.g. 'de', 'fr'
+  name                 String
+  nativeName           String
+  primaryLanguageCode  String
+  supportedLanguages   Json     // string[]
+  googleLocationCode   Int
+  googleLocationName   String
+  currency             String
+  currencySymbol       String
+  hreflangDefault      String   // e.g. 'de-DE'
+  rightsSummary        String
+  regionalHighlights   Json     // string[]
+  active               Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  keywords             Keyword[]
+  clusters             KeywordCluster[]
+  competitors          CompetitorAnalysis[]
+  pages                SeoPage[]
+
+  @@index([active])
+}
+
+model Language {
+  code               String   @id // 'de', 'fr', 'es', 'it', 'en', 'nl', 'pt', 'pl'
+  name               String
+  nativeName         String
+  direction          String   @default("ltr")
+  defaultHreflang    String
+  localizedBrandTag  String
+  active             Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  keywords           Keyword[]
+  clusters           KeywordCluster[]
+  pages              SeoPage[]
+
+  @@index([active])
+}
+
+model BudgetConfig {
+  id               String   @id @default("default")
+  maxBudgetUsd     Float    @default(3.0)
+  spentUsd         Float    @default(0.0)
+  sandboxSpentUsd  Float    @default(0.0)
+  totalRequests    Int      @default(0)
+  sandboxRequests  Int      @default(0)
+  liveRequests     Int      @default(0)
+  cacheHits        Int      @default(0)
+  errorCount       Int      @default(0)
+  autoRecharge     Boolean  @default(false)
+  hardStopEnabled  Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+}
+
+model ApiUsageLog {
+  id              String   @id @default(cuid())
+  endpoint        String
+  method          String   @default("POST")
+  isSandbox       Boolean  @default(true)
+  estimatedCost   Float    @default(0.0)
+  actualCost      Float    @default(0.0)
+  keywordsCount   Int      @default(0)
+  countryCode     String?
+  languageCode    String?
+  cacheHit        Boolean  @default(false)
+  statusCode      Int
+  success         Boolean
+  errorMessage    String?
+  requestHash     String?
+  durationMs      Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([isSandbox, success])
+  @@index([requestHash])
+}
+
+model ApiCache {
+  requestHash     String   @id
+  endpoint        String
+  payloadJson     Json
+  responseJson    Json
+  expiresAt       DateTime
+  createdAt       DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model KeywordCluster {
+  id                  String       @id @default(cuid())
+  slug                String       @unique
+  name                String
+  pillarTopic         String
+  countryCode         String
+  languageCode        String
+  intent              SearchIntent
+  totalVolume         Int          @default(0)
+  avgDifficulty       Float?
+  competitorGapNotes  String?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  country             Country      @relation(fields: [countryCode], references: [code])
+  language            Language     @relation(fields: [languageCode], references: [code])
+  keywords            Keyword[]
+  pages               SeoPage[]
+
+  @@index([countryCode, languageCode])
+  @@index([intent])
+}
+
+model Keyword {
+  id               String        @id @default(cuid())
+  keyword          String
+  normalizedKey    String        // lowercase trimmed
+  countryCode      String
+  languageCode     String
+  searchIntent     SearchIntent
+  searchVolume     Int?          // Null if not observed from DataForSEO/research
+  difficulty       Int?          // 0-100 when available, null if unavailable
+  competition      Float?
+  cpc              Float?
+  relatedKeywords  Json          // string[]
+  researchSource   String        // e.g. 'dataforseo_sandbox', 'dataforseo_live', 'manual_seed'
+  researchDate     DateTime      @default(now())
+  clusterId        String?
+  assignedPageId   String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  country          Country       @relation(fields: [countryCode], references: [code])
+  language         Language      @relation(fields: [languageCode], references: [code])
+  cluster          KeywordCluster? @relation(fields: [clusterId], references: [id])
+  assignedPage     SeoPage?      @relation("PagePrimaryKeyword", fields: [assignedPageId], references: [id])
+
+  @@unique([normalizedKey, countryCode, languageCode])
+  @@index([countryCode, languageCode])
+  @@index([searchIntent])
+  @@index([clusterId])
+  @@index([assignedPageId])
+}
+
+model CompetitorAnalysis {
+  id              String   @id @default(cuid())
+  domain          String
+  countryCode     String
+  languageCode    String
+  keyword         String
+  rankPosition    Int?
+  url             String
+  title           String
+  h1              String?
+  headings        Json     // string[]
+  wordCount       Int?
+  pageStructure   Json     // { sections, hasFaq, hasPricing, hasSchema }
+  contentGaps     Json     // string[]
+  researchSource  String
+  analyzedAt      DateTime @default(now())
+
+  country         Country  @relation(fields: [countryCode], references: [code])
+
+  @@index([countryCode, languageCode])
+  @@index([domain])
+}
+
+model SeoPage {
+  id                 String          @id @default(cuid())
+  slug               String
+  fullPath           String          @unique // e.g. '/de/tv-streaming/samsung-tizen-einrichtung'
+  countryCode        String
+  languageCode       String
+  hreflangGroup      String          // links localized equivalents across languages/countries
+  pageType           PageType
+  topicKey           String          // unique topic identifier
+  title              String
+  metaDescription    String
+  h1                 String
+  intro              String
+  sections           Json            // Array<{ heading: string; level: 'h2'|'h3'; body: string; bullets?: string[]; table?: { headers: string[]; rows: string[][] } }>
+  faqs               Json            // Array<{ question: string; answer: string }>
+  internalLinks      Json            // Array<{ anchor: string; href: string; reason: string }>
+  heroImageUrl       String
+  heroImageAlt       String
+  canonicalUrl       String
+  schemaType         String          // 'WebPage' | 'HowTo' | 'FAQPage' | 'Product' | 'TechArticle'
+  structuredData     Json
+  targetKeywordText  String
+  secondaryKeywords  Json            // string[]
+  clusterId          String?
+  wordCount          Int
+  contentHash        String
+  shingleSignature   Json            // number[] minhash signature for fast Jaccard near-dup checks
+  qualityScore       Int             @default(0)
+  qualityBreakdown   Json            // detailed score breakdown
+  duplicateStatus    DuplicateStatus @default(UNIQUE)
+  duplicateOfId      String?
+  similarityScore    Float           @default(0.0)
+  status             PageStatus      @default(REVIEW_QUEUE)
+  noindex            Boolean         @default(false)
+  indexingStatus     String          @default("PENDING") // INDEXED | PENDING | NOINDEX | EXCLUDED
+  impressions        Int             @default(0)
+  clicks             Int             @default(0)
+  publishedAt        DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  country            Country         @relation(fields: [countryCode], references: [code])
+  language           Language        @relation(fields: [languageCode], references: [code])
+  cluster            KeywordCluster? @relation(fields: [clusterId], references: [id])
+  primaryKeywords    Keyword[]       @relation("PagePrimaryKeyword")
+  qualityAudits      QualityAuditLog[]
+
+  @@index([countryCode, languageCode])
+  @@index([pageType])
+  @@index([status, noindex])
+  @@index([qualityScore])
+  @@index([duplicateStatus])
+  @@index([hreflangGroup])
+  @@index([contentHash])
+  @@index([title])
+}
+
+model QualityAuditLog {
+  id                String   @id @default(cuid())
+  pageId            String
+  score             Int
+  originalityScore  Int
+  intentScore       Int
+  usefulnessScore   Int
+  metadataScore     Int
+  linksScore        Int
+  localizationScore Int
+  technicalScore    Int
+  passed            Boolean
+  issues            Json     // string[]
+  checkedAt         DateTime @default(now())
+
+  page              SeoPage  @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([pageId])
+  @@index([passed])
+}
+
+model RedirectRule {
+  id          String   @id @default(cuid())
+  sourcePath  String   @unique
+  targetPath  String
+  statusCode  Int      @default(301)
+  reason      String?
+  active      Boolean  @default(true)
+  hits        Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model LinkHealthCheck {
+  id           String   @id @default(cuid())
+  sourcePath   String
+  targetPath   String
+  statusCode   Int
+  isBroken     Boolean  @default(false)
+  checkedAt    DateTime @default(now())
+
+  @@index([isBroken])
+}
+
+model BatchJob {
+  id          String    @id @default(cuid())
+  jobType     String    // 'KEYWORD_RESEARCH' | 'PAGE_GENERATION' | 'DUPLICATE_SCAN' | 'QUALITY_AUDIT' | 'LINK_CHECK'
+  status      JobStatus @default(PENDING)
+  totalItems  Int       @default(0)
+  processed   Int       @default(0)
+  succeeded   Int       @default(0)
+  failed      Int       @default(0)
+  summary     Json?
+  error       String?
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  @@index([jobType, status])
+}
+
+model ResellerProduct {
+  id                     String   @id @default(cuid())
+  slug                   String   @unique
+  name                   String
+  tagline                String
+  description            String
+  providerName           String?  // Null when placeholder awaiting admin input
+  logoUrl                String   @default("/images/hero-streaming.svg")
+  isPlaceholder          Boolean  @default(true)
+  availabilityStatus     String   @default("CONFIG_PENDING") // ACTIVE | CONFIG_PENDING | OUT_OF_STOCK
+  creditsLabel           String   // e.g. "Admin Configurable Credits"
+  creditsExpire          Boolean  @default(false)
+  setupFeeLabel          String   @default("No Setup Fee")
+  features               Json     // string[]
+  supportedServices      Json     // string[]
+  compatibility          Json     // string[]
+  faqs                   Json     // Array<{ question: string; answer: string }>
+  targetMarkets          Json     // string[] country codes
+  sortOrder              Int      @default(0)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  packages               ResellerPackage[]
+  orders                 ResellerOrder[]
+  reviews                CustomerReview[]
+
+  @@index([availabilityStatus, sortOrder])
+}
+
+model ResellerPackage {
+  id            String          @id @default(cuid())
+  productId     String
+  name          String
+  credits       Int?            // Null when awaiting admin input
+  priceAmount   Float?          // Null when awaiting admin input (never invent prices)
+  currency      String          @default("EUR")
+  billingNote   String
+  isPlaceholder Boolean         @default(true)
+  inStock       Boolean         @default(true)
+  isPopular     Boolean         @default(false)
+  sortOrder     Int             @default(0)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  product       ResellerProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orders        ResellerOrder[]
+
+  @@index([productId, sortOrder])
+}
+
+model ResellerOrder {
+  id             String           @id @default(cuid())
+  orderNumber    String           @unique
+  productId      String
+  packageId      String?
+  customerName   String
+  customerEmail  String
+  whatsapp       String?
+  countryCode    String
+  companyOrBrand String?
+  requestType    String           @default("SUBSCRIPTION") // FREE_TEST | SUBSCRIPTION
+  durationLabel  String?
+  connections    Int?
+  quotedPrice    Float?
+  quotedCurrency String?
+  notes          String?
+  status         String           @default("WHATSAPP_PENDING") // WHATSAPP_PENDING | PENDING_REVIEW | TEST_COORDINATED | AWAITING_PAYMENT | COMPLETED | CANCELLED
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  product        ResellerProduct  @relation(fields: [productId], references: [id])
+  package        ResellerPackage? @relation(fields: [packageId], references: [id])
+
+  @@index([status, createdAt])
+}
+
+model CustomerInquiry {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  whatsapp    String?
+  countryCode String?
+  subject     String
+  message     String
+  status      String   @default("NEW") // NEW | IN_PROGRESS | RESOLVED
+  createdAt   DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+model CustomerReview {
+  id              String           @id @default(cuid())
+  authorName      String
+  countryCode     String
+  productId       String?
+  rating          Int
+  comment         String
+  verifiedOrderId String?
+  approved        Boolean          @default(false)
+  createdAt       DateTime         @default(now())
+
+  product         ResellerProduct? @relation(fields: [productId], references: [id])
+
+  @@index([approved])
+}
