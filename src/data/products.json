@@ -1,0 +1,502 @@
+[
+  {
+    "id": "cmwzpqcbq0001ugoge5apeeyu",
+    "slug": "client-iptv-subscription",
+    "name": "Client IPTV Subscriptions (3, 6 & 12 Months)",
+    "tagline": "Direct 4K HDR & 50fps Subscriptions for 1 to 4 Simultaneous Accounts",
+    "description": "Choose 3 Months, 6 Months, or 12 Months coverage for 1, 2, 3, or 4 simultaneous accounts. Includes Xtream Codes & M3U access across Smart TVs, Apple TV 4K, Fire TV, TiviMate, IBO Player, and mobile apps.",
+    "providerName": "EuroStream Direct",
+    "logoUrl": "/images/home/living-room-hero.webp",
+    "isPlaceholder": false,
+    "availabilityStatus": "ACTIVE",
+    "creditsLabel": "1 to 4 Simultaneous Accounts",
+    "creditsExpire": false,
+    "setupFeeLabel": "$0 Setup Fee",
+    "features": [
+      "4K UHD HDR10, HLG & native 50fps European live TV",
+      "Available for 1, 2, 3, or 4 simultaneous accounts",
+      "Instant Xtream Codes, M3U Plus & XMLTV EPG compatibility",
+      "Works on Samsung Tizen, LG webOS, Apple TV, Fire TV, Android & iOS"
+    ],
+    "supportedServices": [
+      "3, 6 & 12 Month Client Plans",
+      "Multi-Room Account Options (1–4 Accounts)",
+      "VOD & 7-Day Catch-Up TV"
+    ],
+    "compatibility": [
+      "TiviMate IPTV Player",
+      "IPTV Smarters Pro",
+      "IBO Player Pro",
+      "Smart IPTV (SIPTV)",
+      "Apple TV 4K & Amazon Fire TV"
+    ],
+    "faqs": [
+      {
+        "answer": "Choose 1, 2, 3, or 4 simultaneous accounts directly in the plan selector across 3-month ($39.99–$99.99), 6-month ($56.99–$134.99), or 12-month ($79.99–$179.99) durations.",
+        "question": "How many accounts can watch at the same time?"
+      }
+    ],
+    "targetMarkets": [
+      "de",
+      "fr",
+      "es",
+      "it",
+      "gb",
+      "nl",
+      "be",
+      "at",
+      "ch",
+      "pt",
+      "se",
+      "dk",
+      "no",
+      "pl",
+      "cz",
+      "ie"
+    ],
+    "sortOrder": 0,
+    "createdAt": "2026-11-28T01:09:40.455Z",
+    "updatedAt": "2026-11-28T01:12:15.745Z",
+    "packages": [
+      {
+        "id": "cmwzpqcdj0002ugog8f61wdjf",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "3 Months · 1 Account",
+        "credits": 1,
+        "priceAmount": 39.99,
+        "currency": "USD",
+        "billingNote": "3 Months access for 1 Account",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 1,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj0003ugog8ywkbdjm",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "3 Months · 2 Accounts",
+        "credits": 2,
+        "priceAmount": 59.99,
+        "currency": "USD",
+        "billingNote": "3 Months access for 2 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 2,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj0004ugogd8gcd3mx",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "3 Months · 3 Accounts",
+        "credits": 3,
+        "priceAmount": 79.99,
+        "currency": "USD",
+        "billingNote": "3 Months access for 3 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 3,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj0005ugogyh90b6et",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "3 Months · 4 Accounts",
+        "credits": 4,
+        "priceAmount": 99.99,
+        "currency": "USD",
+        "billingNote": "3 Months access for 4 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 4,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj0006ugog3fuaphl5",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "6 Months · 1 Account",
+        "credits": 1,
+        "priceAmount": 56.99,
+        "currency": "USD",
+        "billingNote": "6 Months access for 1 Account",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 5,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj0007ugog643taj7p",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "6 Months · 2 Accounts",
+        "credits": 2,
+        "priceAmount": 84.99,
+        "currency": "USD",
+        "billingNote": "6 Months access for 2 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 6,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj0008ugogu8oln1w6",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "6 Months · 3 Accounts",
+        "credits": 3,
+        "priceAmount": 109.99,
+        "currency": "USD",
+        "billingNote": "6 Months access for 3 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 7,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj0009ugogjcbfrmpt",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "6 Months · 4 Accounts",
+        "credits": 4,
+        "priceAmount": 134.99,
+        "currency": "USD",
+        "billingNote": "6 Months access for 4 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 8,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj000augogciacaxfv",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "12 Months · 1 Account",
+        "credits": 1,
+        "priceAmount": 79.99,
+        "currency": "USD",
+        "billingNote": "12 Months access for 1 Account",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 9,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj000bugogq1h2lr49",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "12 Months · 2 Accounts",
+        "credits": 2,
+        "priceAmount": 119.99,
+        "currency": "USD",
+        "billingNote": "12 Months access for 2 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": true,
+        "sortOrder": 10,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj000cugogcl1p7zbd",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "12 Months · 3 Accounts",
+        "credits": 3,
+        "priceAmount": 149.99,
+        "currency": "USD",
+        "billingNote": "12 Months access for 3 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 11,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      },
+      {
+        "id": "cmwzpqcdj000dugog9lzpleqs",
+        "productId": "cmwzpqcbq0001ugoge5apeeyu",
+        "name": "12 Months · 4 Accounts",
+        "credits": 4,
+        "priceAmount": 179.99,
+        "currency": "USD",
+        "billingNote": "12 Months access for 4 Accounts",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 12,
+        "createdAt": "2026-11-28T01:09:40.519Z",
+        "updatedAt": "2026-11-28T01:09:40.519Z"
+      }
+    ]
+  },
+  {
+    "id": "cmwz6r2a60000uguob8ks18df",
+    "slug": "european-reseller-panel",
+    "name": "EuroStream IPTV Reseller Server Panel (10 Credits)",
+    "tagline": "10 Credits (= 120 Months / 10 Years Server Capacity) — $300 USD",
+    "description": "High-stability European IPTV reseller server panel with 10 wholesale credits equal to 120 months (10 years) of total subscription time. Provision 1–4 account lines across Samsung Tizen, LG webOS, Apple TV 4K, Fire TV, TiviMate, IBO Player, and IPTV Smarters Pro.",
+    "providerName": "EuroStream Authorized Server",
+    "logoUrl": "/images/iptv-entertainment-dashboard.webp",
+    "isPlaceholder": false,
+    "availabilityStatus": "ACTIVE",
+    "creditsLabel": "10 Credits = 120 Months (10 Years)",
+    "creditsExpire": false,
+    "setupFeeLabel": "$0 Setup Fee",
+    "features": [
+      "Client line creation, renewal & expiration tracking",
+      "Temporary trial line generation workflow (subject to provider config)",
+      "Xtream Codes API & M3U Plus credential provisioning",
+      "XMLTV EPG & multi-device connection management",
+      "Role-based sub-reseller support (if enabled by provider)"
+    ],
+    "supportedServices": [
+      "Live European TV Line Provisioning",
+      "VOD & Series Catalog Assignment",
+      "7-Day Catch-Up & EPG Metadata"
+    ],
+    "compatibility": [
+      "IPTV Smarters Pro",
+      "TiviMate IPTV Player",
+      "IBO Player Pro",
+      "Smart IPTV (SIPTV)",
+      "Apple TV 4K / Samsung Tizen / LG webOS / Fire TV"
+    ],
+    "faqs": [
+      {
+        "answer": "Exact credit counts, wholesale EUR/GBP prices, and provider terms are set directly by the store administrator inside /admin → Commercial Store Manager.",
+        "question": "How are panel credits priced and allocated?"
+      },
+      {
+        "answer": "No. Submitted orders enter a documented review queue so the sales team can coordinate trial verification and panel onboarding before finalizing payment.",
+        "question": "Are orders activated automatically?"
+      },
+      {
+        "answer": "Standard M3U and Xtream Codes output works across IPTV Smarters Pro, TiviMate, IBO Player, Smart IPTV, Android TV, Fire OS, and Apple tvOS apps.",
+        "question": "Which IPTV players work with lines issued from this panel?"
+      }
+    ],
+    "targetMarkets": [
+      "de",
+      "fr",
+      "es",
+      "it",
+      "gb",
+      "nl",
+      "be",
+      "at",
+      "ch",
+      "pt",
+      "se",
+      "dk",
+      "no",
+      "pl",
+      "cz",
+      "ie"
+    ],
+    "sortOrder": 1,
+    "createdAt": "2026-11-27T16:18:21.390Z",
+    "updatedAt": "2026-11-28T01:12:15.601Z",
+    "packages": [
+      {
+        "id": "cmwz6r2aa0001uguo96t2faw0",
+        "productId": "cmwz6r2a60000uguob8ks18df",
+        "name": "10 Credits Reseller Pack (120 Months / 10 Years)",
+        "credits": 10,
+        "priceAmount": 300,
+        "currency": "USD",
+        "billingNote": "10 Credits (= 120 Months / 10 Years server total) · $300 USD",
+        "isPlaceholder": false,
+        "inStock": true,
+        "isPopular": true,
+        "sortOrder": 1,
+        "createdAt": "2026-11-27T16:18:21.390Z",
+        "updatedAt": "2026-11-28T01:12:15.690Z"
+      }
+    ]
+  },
+  {
+    "id": "cmwz6r2d20004uguo8cofcy9v",
+    "slug": "smart-tv-reseller-panel",
+    "name": "Smart TV & Player Reseller Panel",
+    "tagline": "Optimized for Samsung Tizen, LG webOS, IBO Player & TiviMate activations",
+    "description": "Wholesale panel workflow focused on Smart TV MAC-key players and living-room streaming devices across Western and Central Europe. Exact upstream provider details, line quotas, and pricing require administrator input in /admin.",
+    "providerName": null,
+    "logoUrl": "/images/devices/devices-collection.webp",
+    "isPlaceholder": true,
+    "availabilityStatus": "CONFIG_PENDING",
+    "creditsLabel": "Line & Credit Tiers Configured by Administrator",
+    "creditsExpire": false,
+    "setupFeeLabel": "Configurable in /admin",
+    "features": [
+      "Streamlined playlist formatting for Smart TV apps",
+      "Bouquet & category group customization per country",
+      "Multi-connection line management (1–4+ connections per provider rules)",
+      "Quick MAC / Device ID compatibility notes for IBO Player & SIPTV"
+    ],
+    "supportedServices": [
+      "Samsung Tizen & LG webOS Playlist Sync",
+      "Android TV & Fire TV Xtream Login",
+      "Apple TV FairPlay / M3U Player Integration"
+    ],
+    "compatibility": [
+      "Samsung Tizen (2019+)",
+      "LG webOS (2020+)",
+      "IBO Player Pro",
+      "Smart IPTV (SIPTV)",
+      "TiviMate / IPTV Smarters Pro"
+    ],
+    "faqs": [
+      {
+        "answer": "Third-party player app activations are separate unless explicitly bundled by your administrator inside /admin package notes.",
+        "question": "Does this panel include Smart TV app license fees (e.g. IBO Player / SIPTV)?"
+      },
+      {
+        "answer": "Yes, bouquet filtering lets resellers tailor channel groups per subscriber country and language.",
+        "question": "Can resellers organize channel groups by European language?"
+      }
+    ],
+    "targetMarkets": [
+      "de",
+      "nl",
+      "be",
+      "gb",
+      "ie",
+      "se",
+      "dk",
+      "no"
+    ],
+    "sortOrder": 2,
+    "createdAt": "2026-11-27T16:18:21.494Z",
+    "updatedAt": "2026-11-27T23:29:48.146Z",
+    "packages": [
+      {
+        "id": "cmwz6r2d20005uguos9lg08d4",
+        "productId": "cmwz6r2d20004uguo8cofcy9v",
+        "name": "Smart TV Starter Tier (Placeholder)",
+        "credits": null,
+        "priceAmount": null,
+        "currency": "EUR",
+        "billingNote": "Admin Input Required — Configure credits & price in /admin",
+        "isPlaceholder": true,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 1,
+        "createdAt": "2026-11-27T16:18:21.494Z",
+        "updatedAt": "2026-11-27T16:18:21.494Z"
+      },
+      {
+        "id": "cmwz6r2d20006uguoxkb91wkw",
+        "productId": "cmwz6r2d20004uguo8cofcy9v",
+        "name": "Smart TV Pro Tier (Placeholder)",
+        "credits": null,
+        "priceAmount": null,
+        "currency": "EUR",
+        "billingNote": "Admin Input Required — Configure credits & price in /admin",
+        "isPlaceholder": true,
+        "inStock": true,
+        "isPopular": true,
+        "sortOrder": 2,
+        "createdAt": "2026-11-27T16:18:21.494Z",
+        "updatedAt": "2026-11-27T16:18:21.494Z"
+      }
+    ]
+  },
+  {
+    "id": "cmwz6r2es0007uguokqsqw0pw",
+    "slug": "regional-eu-reseller-panel",
+    "name": "Regional Multi-Language EU Reseller Panel",
+    "tagline": "Dedicated reseller packaging for DACH, FR/BE, ES/PT, IT & PL markets",
+    "description": "Multi-region European reseller solution structured around localized language bouquets, regional EPG timing, and EU portability compliance. Provider licensing details, credit counts, and wholesale pricing must be confirmed in /admin before live commercial launch.",
+    "providerName": null,
+    "logoUrl": "/images/home/tv-phone-tablet.webp",
+    "isPlaceholder": true,
+    "availabilityStatus": "CONFIG_PENDING",
+    "creditsLabel": "Regional Wholesale Bundles Configured by Admin",
+    "creditsExpire": false,
+    "setupFeeLabel": "Configurable in /admin",
+    "features": [
+      "Localized EPG & subtitle support across 8 European languages",
+      "Authorized regional distribution alignment per territory",
+      "Flexible reseller dashboard for renewals & client support",
+      "Dedicated onboarding documentation for European partners"
+    ],
+    "supportedServices": [
+      "DACH (DE / AT / CH) Localized Lineups",
+      "FR / BE / ES / IT / PT / PL Regional Packs",
+      "Cross-Border EU Travel Portability Support"
+    ],
+    "compatibility": [
+      "IPTV Smarters Pro",
+      "TiviMate",
+      "Nvidia Shield Pro",
+      "Apple TV 4K",
+      "Desktop Web & Mobile Apps"
+    ],
+    "faqs": [
+      {
+        "answer": "Yes, once configured by the administrator with an authorized multi-region provider, a single panel can issue localized lines across supported EU territories.",
+        "question": "Can I manage customers across multiple European countries from one panel?"
+      },
+      {
+        "answer": "Use the Request Order or Contact Sales form to submit your target European markets and expected monthly volume.",
+        "question": "How do I request pricing before ordering?"
+      }
+    ],
+    "targetMarkets": [
+      "de",
+      "fr",
+      "es",
+      "it",
+      "pt",
+      "pl",
+      "ch",
+      "at"
+    ],
+    "sortOrder": 3,
+    "createdAt": "2026-11-27T16:18:21.556Z",
+    "updatedAt": "2026-11-27T23:29:48.245Z",
+    "packages": [
+      {
+        "id": "cmwz6r2es0008uguocigl9kwb",
+        "productId": "cmwz6r2es0007uguokqsqw0pw",
+        "name": "Regional Partner Tier (Placeholder)",
+        "credits": null,
+        "priceAmount": null,
+        "currency": "EUR",
+        "billingNote": "Admin Input Required — Configure credits & price in /admin",
+        "isPlaceholder": true,
+        "inStock": true,
+        "isPopular": true,
+        "sortOrder": 1,
+        "createdAt": "2026-11-27T16:18:21.556Z",
+        "updatedAt": "2026-11-27T16:18:21.556Z"
+      },
+      {
+        "id": "cmwz6r2es0009uguoxfd2kbvp",
+        "productId": "cmwz6r2es0007uguokqsqw0pw",
+        "name": "Enterprise Multi-Region Tier (Placeholder)",
+        "credits": null,
+        "priceAmount": null,
+        "currency": "EUR",
+        "billingNote": "Admin Input Required — Configure credits & price in /admin",
+        "isPlaceholder": true,
+        "inStock": true,
+        "isPopular": false,
+        "sortOrder": 2,
+        "createdAt": "2026-11-27T16:18:21.556Z",
+        "updatedAt": "2026-11-27T16:18:21.556Z"
+      }
+    ]
+  }
+]

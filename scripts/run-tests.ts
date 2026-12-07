@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { DuplicateStatus, PageStatus, PageType } from "@prisma/client";
+import { DuplicateStatus, PageStatus, PageType } from "../src/lib/db-types";
 import { ensureDbReady, prisma } from "../src/lib/db";
 import {
   computeContentHash,

@@ -1,4 +1,4 @@
-import { DuplicateStatus, PageStatus, Prisma } from "@prisma/client";
+import { DuplicateStatus, PageStatus, Prisma } from "@/lib/db-types";
 import { prisma } from "@/lib/db";
 import {
   CountryConfig,

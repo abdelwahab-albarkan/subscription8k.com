@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { DuplicateStatus, PageStatus, PageType } from "@prisma/client";
+import { DuplicateStatus, PageStatus, PageType } from "@/lib/db-types";
 import { isValidCountryLanguageCombo } from "@/lib/europe-config";
 
 export interface PageSectionInput {

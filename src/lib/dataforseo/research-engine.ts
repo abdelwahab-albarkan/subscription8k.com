@@ -1,4 +1,4 @@
-import { SearchIntent } from "@prisma/client";
+import { SearchIntent } from "@/lib/db-types";
 import { prisma } from "@/lib/db";
 import {
   EUROPEAN_COUNTRIES,
@@ -375,7 +375,8 @@ export async function runDataForSeoKeywordResearch(req: KeywordResearchRequest) 
     where: { countryCode: country.code, languageCode: language.code },
     include: { keywords: true },
   });
-  for (const cl of clusters) {
+  type ClusterWithKeywords = { id: string; keywords: Array<{ searchVolume: number | null; difficulty: number | null }> };
+  for (const cl of clusters as ClusterWithKeywords[]) {
     const totalVol = cl.keywords.reduce((acc, k) => acc + (k.searchVolume ?? 0), 0);
     const diffs = cl.keywords.map((k) => k.difficulty).filter((d): d is number => d !== null);
     const avgDiff = diffs.length ? Number((diffs.reduce((a, b) => a + b, 0) / diffs.length).toFixed(1)) : null;

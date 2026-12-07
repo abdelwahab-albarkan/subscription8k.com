@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { PageType } from "@prisma/client";
+import { PageType } from "@/lib/db-types";
 import { ensureDbReady, prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";

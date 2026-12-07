@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/lib/db-types";
 import { ensureDbReady, prisma } from "@/lib/db";
 import { validateAdminRequest } from "@/lib/security";
 

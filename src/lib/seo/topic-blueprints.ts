@@ -1,4 +1,4 @@
-import { PageType, SearchIntent } from "@prisma/client";
+import { PageType, SearchIntent } from "@/lib/db-types";
 
 export interface TopicBlueprint {
   key: string;
